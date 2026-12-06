@@ -31,63 +31,123 @@ code { font-size: 0.9em; }
 </style>
 </head>
 <body>
-<h1>Assignment 5: Part A</h1>
+<h1>Assignment 5: Part B</h1>
 <p><a href="assignment5.html">Return to Assignment 5 Overview</a></p> 
 
-<h2>Part A: Single-Scale LK Optical Flow</h2> 
+<h2>Part B: Horn Schunk Optical Flow</h2> 
 
 <h3>Quiver Plots</h3>
 
 <h4>Synth</h4>
 
-<div class="two">
+<div class="gallery">
   <figure>
-    <img src="media/synth9.png">
-    <figcaption>Synth 9x9 window</figcaption>
+    <img src="media/synth150.png">
+    <figcaption>Synth lambda = 150</figcaption>
   </figure>
 
   <figure>
-    <img src="media/synth15.png">
-    <figcaption>Synth 15x15 window</figcaption>
+    <img src="media/synth1.png">
+    <figcaption>Synth lambda = 1</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/synth0.1.png">
+    <figcaption>Synth lambda = 0.1</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/synth0.01.png">
+    <figcaption>Synth lambda = 0.01</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/synth0.001.png">
+    <figcaption>Synth lambda = 0.001</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/synth0.0001.png">
+    <figcaption>Synth lambda = 0.0001</figcaption>
   </figure>
 </div>
 
 <h4>Sphere</h4>
 
-<div class="two">
+<div class="gallery">
   <figure>
-    <img src="media/sphere15.png">
-    <figcaption>Sphere 15x15 window</figcaption>
+    <img src="media/sphere150.png">
+    <figcaption>Sphere lambda = 150</figcaption>
   </figure>
 
   <figure>
-    <img src="media/sphere21.png">
-    <figcaption>Sphere 21x21 window</figcaption>
+    <img src="media/sphere1.png">
+    <figcaption>Sphere lambda = 1</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/sphere0.1.png">
+    <figcaption>Sphere lambda = 0.1</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/sphere0.01.png">
+    <figcaption>Sphere lambda = 0.01</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/sphere0.001.png">
+    <figcaption>Sphere lambda = 0.001</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/sphere0.0001.png">
+    <figcaption>Sphere lambda = 0.0001</figcaption>
   </figure>
 </div>
 
 <h4>Corridor</h4>
 
-<div class="two">
+<div class="gallery">
   <figure>
-    <img src="media/corridor15.png">
-    <figcaption>Corridor 15x15 window</figcaption>
+    <img src="media/corridor150.png">
+    <figcaption>Corridor lambda = 150</figcaption>
   </figure>
 
   <figure>
-    <img src="media/corridor21.png">
-    <figcaption>Corridor 21x21 window</figcaption>
+    <img src="media/corridor1.png">
+    <figcaption>Corridor lambda = 1</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/corridor0.1.png">
+    <figcaption>Corridor lambda = 0.1</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/corridor0.01.png">
+    <figcaption>Corridor lambda = 0.01</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/corridor0.001.png">
+    <figcaption>Corridor lambda = 0.001</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/corridor0.0001.png">
+    <figcaption>Corridor lambda = 0.0001</figcaption>
   </figure>
 </div>
 
-<h3>Modifications and Thresholds</h3>
-<p>I started by converting the images to grayscale and normalizing the intensity values to be between 0 and 1. Since the corridor images had a different intensity range, I normalized them by dividing both images by the largest intensity value across the two images. I used a threshold of 0.01 for the smallest eigenvalue of A transpose A. If the smallest eigenvalue was below the 0.01 threshold then I left u and v as zero for that pixel (since we need enough intensity variation in both directions to calculate the horizontal and vertical components of the optical flow).</p>
+<h3>Modifications</h3>
+<p>I converted the images to grayscale and normalized them the same way as in Part A. I used 1000 iterations to calculate the optical flow and used the 4 neighbouring pixels to calculate the average values of u and v. I started with the lambda value of 150, but found that the optical flow vectors were very small for all three sets of images so I experimented with smaller lambda values of 100 and 50 and was still seeing the same issue. I finally decided to try 1, 0.1, 0.01, 0.001 and 0.0001 as well.</p>
 
-<h3>Lucas-Kanade Performance on Test Images</h3>
-<p>The Lucas-Kanade algorithm works well for the synth images because the random texture provides intensity variation in multiple directions. This makes it easier to calculate the optical flow within each window. For the sphere images, the algorithm is able to capture the motion of the rotating sphere. However, in areas where there is not enough intensity variation, the smallest eigenvalue may fall below the threshold. As a result, there are some areas where no optical flow is calculated. The corridor images are a bit more challenging because there are objects at different distances from the camera, meaning that the amount of motion varies throughout the image. There are also areas, such as the walls, where there is not enough intensity variation to reliably calculate the optical flow. Since Lucas-Kanade assumes that all pixels within a window have approximately the same motion, the algorithm may not work as well when a window contains objects at different depths. </p>
+<h3>Horn Schunck Performance on Test Images</h3>
+<p>For the synth images, I found that the algorithm worked better as I decreased lambda, since the motion became more visible. However, when I decreased lambda to 0.0001, the optical flow vectors became less consistent with their neighbouring vectors. For the sphere images, I found that the algorithm was able to capture the motion of the rotating sphere with lambda values of 0.01 and 0.001, while there was very little motion in the background. For the corridor images, I found that a lambda value of 0.01 worked relatively well since we can see the optical flow vectors pointing outwards from the centre of the image (which makes sense since the camera is moving forward through the corridor). When I decreased lambda further, the optical flow became quite noisy, especially around the edges of objects.</p>
 
-<h3>Window Size Impact</h3>
-<p>With a smaller window, the algorithm is able to capture smaller changes in motion throughout the image. However, since we are using fewer pixels to calculate the optical flow, there may not be enough intensity variation within the window to reliably calculate both u and v. With a larger window, we have more pixels to work with, which can help us get more reliable optical flow estimates and reduce the number of pixels that fall below the eigenvalue threshold. However, we are also more likely to include pixels that are moving in different directions or at different speeds. Since Lucas-Kanade assumes that all pixels within a window have approximately the same motion, using a larger window may give us less accurate results near the edges of objects.</p>
+<h3>Lambda Impact</h3>
+<p>With a larger lambda value, we are placing more importance on keeping the optical flow smooth throughout the image. Since the intensity values were normalized to be between 0 and 1, I found that the suggested lambda value of 150 placed too much importance on smoothness and resulted in very small optical flow vectors after 1000 iterations. With a smaller lambda value, we are placing less importance on smoothness, which allows us to better capture changes in motion throughout the image. However, if lambda is too small, the optical flow vectors can become quite noisy since there is less of a constraint on how much the optical flow can vary between neighbouring pixels. Overall, I found that a lambda value of 0.01 provided a good balance between capturing the motion and keeping the optical flow smooth across the three sets of images.</p>
 
 <p><a href="assignment5.html">Return to Assignment 5 Overview</a></p> 
 </body></html>
