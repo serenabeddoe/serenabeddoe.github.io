@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYDE 671 Assignment 5</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 18px;
+  line-height: 1.5;
+}
+h1, h2 { color: #204c68; }
+h1 { font-size: 28px; }
+h2 { font-size: 22px; margin-top: 42px; }
+h3 { font-size: 18px; margin-top: 28px; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 10px 0 24px; }
+figcaption { color: #555; font-size: 14px; margin-top: 6px; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+table { border-collapse: collapse; margin: 18px 0; }
+th, td { border: 1px solid #bbb; padding: 6px 10px; text-align: left; }
+code { font-size: 0.9em; }
+@media (max-width: 650px) {
+  .gallery, .two { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<h1>Assignment 5: Part A</h1>
+<p><a href="assignment5.html">Return to Assignment 5 Overview</a></p> 
+
+<h2>Part A: Single-Scale LK Optical Flow</h2> 
+
+<h3>Quiver Plots</h3>
+
+<h4>Synth</h4>
+
+<div class="two">
+  <figure>
+    <img src="media/synth9.png">
+    <figcaption>Synth 9x9 window</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/synth15.png">
+    <figcaption>Synth 15x15 window</figcaption>
+  </figure>
+</div>
+
+<h4>Sphere</h4>
+
+<div class="two">
+  <figure>
+    <img src="media/sphere15.png">
+    <figcaption>Sphere 15x15 window</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/sphere21.png">
+    <figcaption>Sphere 21x21 window</figcaption>
+  </figure>
+</div>
+
+<h4>Corridor</h4>
+
+<div class="two">
+  <figure>
+    <img src="media/corridor15.png">
+    <figcaption>Corridor 15x15 window</figcaption>
+  </figure>
+
+  <figure>
+    <img src="media/corridor21.png">
+    <figcaption>Corridor 21x21 window</figcaption>
+  </figure>
+</div>
+
+<h3>Modifications and Thresholds</h3>
+<p>I started by converting the images to grayscale and normalizing the intensity values to be between 0 and 1. Since the corridor images had a different intensity range, I normalized them by dividing both images by the largest intensity value across the two images. I used a threshold of 0.01 for the smallest eigenvalue of A transpose A. If the smallest eigenvalue was below the 0.01 threshold then I left u and v as zero for that pixel (since we need enough intensity variation in both directions to calculate the horizontal and vertical components of the optical flow).</p>
+
+<h3>Lucas-Kanade Performance on Test Images</h3>
+<p>The Lucas-Kanade algorithm works well for the synth images because the random texture provides intensity variation in multiple directions. This makes it easier to calculate the optical flow within each window. For the sphere images, the algorithm is able to capture the motion of the rotating sphere. However, in areas where there is not enough intensity variation, the smallest eigenvalue may fall below the threshold. As a result, there are some areas where no optical flow is calculated. The corridor images are a bit more challenging because there are objects at different distances from the camera, meaning that the amount of motion varies throughout the image. There are also areas, such as the walls, where there is not enough intensity variation to reliably calculate the optical flow. Since Lucas-Kanade assumes that all pixels within a window have approximately the same motion, the algorithm may not work as well when a window contains objects at different depths. </p>
+
+<h3>Window Size Impact</h3>
+<p>With a smaller window, the algorithm is able to capture smaller changes in motion throughout the image. However, since we are using fewer pixels to calculate the optical flow, there may not be enough intensity variation within the window to reliably calculate both u and v. With a larger window, we have more pixels to work with, which can help us get more reliable optical flow estimates and reduce the number of pixels that fall below the eigenvalue threshold. However, we are also more likely to include pixels that are moving in different directions or at different speeds. Since Lucas-Kanade assumes that all pixels within a window have approximately the same motion, using a larger window may give us less accurate results near the edges of objects.</p>
+
+<p><a href="assignment5.html">Return to Assignment 5 Overview</a></p> 
+</body></html>
